@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://iuqxcvahciql"]
+
+[ext_resource type="Script" uid="uid://b8008bo8snkyy" path="res://multiplayer.gd" id="1_7lpdy"]
+[ext_resource type="PackedScene" uid="uid://3gq4ma5hs1rm" path="res://carproj2.tscn" id="2_6vany"]
+
+[node name="Control" type="Control" unique_id=939904258]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 6.0
+offset_right = -1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7lpdy")
+carproj = ExtResource("2_6vany")
+
+[node name="Hostsala" type="Button" parent="." unique_id=942583618]
+layout_mode = 0
+offset_left = 427.0
+offset_top = 50.0
+offset_right = 617.0
+offset_bottom = 122.0
+text = "Crear sala"
+
+[node name="Unirse" type="Button" parent="." unique_id=867377029]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 166.0
+offset_right = 614.0
+offset_bottom = 238.0
+text = "Unirse 
+"
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2101020222]
+_spawnable_scenes = PackedStringArray("uid://3gq4ma5hs1rm")
+
+[connection signal="pressed" from="Hostsala" to="." method="_on_hostsala_pressed"]
+[connection signal="pressed" from="Unirse" to="." method="_on_unirse_pressed"]
